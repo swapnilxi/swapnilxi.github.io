@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture · CFOBuddy | Project Starva</title>
+  <meta name="description" content="How CFOBuddy processes a question: document intake, pgvector indexing, retrieval, LangGraph execution, response, and trace logs." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/cfobuddy.css" />
+</head>
+
+<body class="text-slate-100 font-sans antialiased text-base">
+  <div class="bg-grid"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-700/50 bg-slate-900/70 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+      <a href="../CFOBuddy.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-500 via-cyan-500 to-sky-500 flex items-center justify-center shadow-glow">
+          <svg class="h-5 w-5 text-slate-950" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3.53 11.06A.75.75 0 0 1 4.28 10h5.043L9.22 3.285A.75.75 0 0 1 10.557 2.8l9 8.25a.75.75 0 0 1-.51 1.3h-5.043l.103 6.715a.75.75 0 0 1-1.337.463z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-base font-semibold text-slate-100">CFOBuddy</p>
+          <p class="text-sm text-slate-400">Project Starva</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-[0.9375rem] font-medium text-slate-300">
+        <a href="problem.html" class="hover:text-white transition">Problem</a>
+        <a href="solution.html" class="hover:text-white transition">Solution</a>
+        <a href="features.html" class="hover:text-white transition">Tools</a>
+        <a href="personas.html" class="hover:text-white transition">For CFOs &amp; CEOs</a>
+        <a href="signals.html" class="hover:text-white transition">CEO Signals</a>
+        <a href="architecture.html" class="text-cyan-300 transition" aria-current="page">Architecture</a>
+        <a href="phases.html" class="hover:text-white transition">Workflows</a>
+      </nav>
+
+      <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-full border border-brand-500/50 bg-slate-800/50 hover:bg-slate-800 transition">
+        <svg class="h-4 w-4 text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                d="M7.5 5.25h11.25M18.75 5.25v11.25M18.75 5.25 6 18" />
+        </svg>
+        <span>Founder intro</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pb-28 pt-10 space-y-16">
+    <div>
+      <a href="../CFOBuddy.html" class="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-cyan-300 transition">
+        <span aria-hidden="true">←</span> Back to CFOBuddy overview
+      </a>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture" class="fade">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 badge px-4 py-2 rounded-full text-sm text-slate-300 mb-4">
+            <svg class="h-4 w-4 text-brand-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                 viewBox="0 0 24 24">
+              <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    d="M4.5 4.5h7v7h-7v-7Zm8 0h7v7h-7v-7Zm-8 8h7v7h-7v-7Zm8 0h7v7h-7v-7Z" />
+            </svg>
+            Architecture in one glance
+          </div>
+          <h1 class="text-3xl md:text-5xl font-semibold leading-tight">How CFOBuddy processes a question</h1>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-[1.2fr,1fr] gap-8 items-start text-body">
+        <div class="glass rounded-2xl p-6 md:p-8 space-y-5 border border-slate-600/50">
+          <ol class="space-y-4 text-slate-200 leading-relaxed">
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" /></svg></span><span><span class="font-semibold text-brand-200">1. Document intake.</span> Upload earnings reports, filings, and other documents for text extraction.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5v15.75h16.5M7.5 15.75V10.5M12 15.75V7.5M16.5 15.75v-6" /></svg></span><span><span class="font-semibold text-brand-200">2. Indexing.</span> Split shared documents into chunks, embed them, and store them in PostgreSQL with pgvector.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg></span><span><span class="font-semibold text-brand-200">3. Retrieval.</span> Find relevant passages and pass their source information into the answer.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375" /></svg></span><span><span class="font-semibold text-brand-200">4. Agent execution.</span> Run a selected specialist or a LangGraph workflow.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15.75 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4.501 20.118A6.004 6.004 0 0 1 9 15.75h6a6.003 6.003 0 0 1 4.5 2.118" /></svg></span><span><span class="font-semibold text-brand-200">5. Response.</span> Show the narrative, source citations, and any structured metrics or chart data.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 shrink-0 rounded-lg bg-slate-600/50 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg></span><span><span class="font-semibold text-brand-200">6. Trace.</span> Inspect retrieval, agent steps, tool calls, and model calls in Logs.</span></li>
+          </ol>
+        </div>
+
+        <div class="space-y-5">
+          <div class="glass rounded-2xl p-6 border border-slate-600/50">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="rounded-lg bg-brand-500/15 p-1.5 text-brand-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 4.5-4.5-4.5" /></svg></span>
+              <p class="text-sm font-semibold text-slate-400">Tech stack</p>
+            </div>
+            <ul class="space-y-3 text-slate-300 text-body">
+              <li><span class="font-semibold text-slate-100">Frontend</span> React, Vite, and Recharts</li>
+              <li><span class="font-semibold text-slate-100">Backend</span> FastAPI and LangGraph</li>
+              <li><span class="font-semibold text-slate-100">Models</span> AWS Bedrock with an Ollama fallback</li>
+              <li><span class="font-semibold text-slate-100">Retrieval</span> PostgreSQL with pgvector</li>
+              <li><span class="font-semibold text-slate-100">Voice</span> WebSocket audio streaming when configured</li>
+            </ul>
+          </div>
+
+          <div class="glass rounded-2xl p-6 border border-slate-600/50">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="rounded-lg bg-emerald-500/15 p-1.5 text-emerald-300"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg></span>
+              <p class="text-sm font-semibold text-slate-400">Document handling</p>
+            </div>
+            <ul class="space-y-2 text-slate-300 text-body">
+              <li class="flex items-start gap-2"><span class="mt-1 shrink-0 text-emerald-400"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></span>Shared uploads are indexed for retrieval</li>
+              <li class="flex items-start gap-2"><span class="mt-1 shrink-0 text-emerald-400"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></span>Private comparison attachments stay in session memory</li>
+              <li class="flex items-start gap-2"><span class="mt-1 shrink-0 text-emerald-400"><svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg></span>Clear a comparison session to remove its private attachments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="flex items-center justify-between pt-8 border-t border-slate-800/80 text-sm" aria-label="Page navigation">
+      <a href="signals.html" class="text-slate-400 hover:text-white transition">← Previous: CEO Signals</a>
+      <a href="phases.html" class="text-cyan-300 hover:underline font-medium">Next: Preset workflows →</a>
+    </nav>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-700/50 py-8 text-center text-sm text-slate-400">
+    <a class="hover:text-slate-200 transition" href="../CFOBuddy.html">CFOBuddy</a> ·
+    <a class="text-cyan-300 hover:underline" href="../../starva/#framework">Project Starva</a>
+  </footer>
+
+  <script src="../assets/cfobuddy.js"></script>
+</body>
+</html>

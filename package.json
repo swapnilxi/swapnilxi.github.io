@@ -1,0 +1,13 @@
+{
+  "name": "swapnil-gupta-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Editorial 2D portfolio and Three.js world",
+  "scripts": {
+    "serve": "python3 -m http.server 4173"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "three": "0.186.1"
+  }
+}

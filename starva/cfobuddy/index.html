@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0b111a">
+  <meta name="description" content="Explore the CFOBuddy executive dashboard, sample finance Q&A and financial calculators in Project Starva.">
+  <title>CFOBuddy Workspace | Project Starva</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Project Starva home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Project Starva</span>
+      </a>
+      <a class="overview-link" href="../../cfobuddy/">CFOBuddy overview <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="workspace-intro">
+      <p class="eyebrow">Finance workspace demo</p>
+      <h1>CFOBuddy<span aria-hidden="true">.</span></h1>
+      <p>Try sample executive reporting, finance Q&amp;A, and financial calculations from the CFOBuddy project.</p>
+    </div>
+
+    <section class="workspace" aria-label="CFOBuddy workflows">
+      <div class="workspace-bar">
+        <div class="tablist" role="tablist" aria-label="Finance tools" hidden>
+          <button type="button" id="tab-ceo" role="tab" aria-selected="true" aria-controls="ceo">CEO Dashboard</button>
+          <button type="button" id="tab-ask" role="tab" aria-selected="false" aria-controls="ask" tabindex="-1">Ask CFOBuddy</button>
+          <button type="button" id="tab-strategist" role="tab" aria-selected="false" aria-controls="strategist" tabindex="-1">Financial Strategist</button>
+          <button type="button" id="tab-formulas" role="tab" aria-selected="false" aria-controls="formulas" tabindex="-1">Formula Lab</button>
+        </div>
+        <span class="demo-label">Sample data</span>
+      </div>
+
+      <div class="workspace-panel" id="ceo" role="tabpanel" aria-labelledby="tab-ceo" tabindex="0">
+        <div class="panel-heading">
+          <h2>Executive snapshot</h2>
+          <p>Monthly performance for a sample quick-commerce business.</p>
+        </div>
+        <dl class="metrics snapshot-metrics">
+          <div><dt>Monthly recurring revenue</dt><dd>₹18.4M</dd></div>
+          <div><dt>Gross margin</dt><dd>31.2<span>%</span></dd></div>
+          <div><dt>Cash runway</dt><dd>8.4 <span>months</span></dd></div>
+          <div><dt>Repeat rate</dt><dd>46<span>%</span></dd></div>
+        </dl>
+        <div class="snapshot-details">
+          <section class="detail-card" aria-labelledby="margin-title">
+            <p class="eyebrow">Revenue breakdown</p>
+            <h3 id="margin-title">Where each ₹100 goes</h3>
+            <div class="margin-bar" aria-hidden="true"></div>
+            <dl class="chart-key">
+              <div><dt>Cost of sales</dt><dd>₹68.80</dd></div>
+              <div><dt>Gross profit</dt><dd>₹31.20</dd></div>
+            </dl>
+          </section>
+          <section class="detail-card watch-card" aria-labelledby="watch-title">
+            <p class="eyebrow"><span class="risk-dot"></span> Medium risk</p>
+            <h3 id="watch-title">Discount pressure</h3>
+            <p>Runway is 8.4 months at a burn rate of ₹1.45M per month. The team is tracking whether repeat orders are enough to offset discounts.</p>
+            <a href="#discount" data-workflow="discount" hidden>Test a discount <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </div>
+
+      <div class="workspace-panel" id="ask" role="tabpanel" aria-labelledby="tab-ask" tabindex="0" hidden>
+        <div class="panel-heading">
+          <h2>Ask CFOBuddy</h2>
+          <p>Try the reporting workflow with a built-in finance dataset and prepared answers.</p>
+        </div>
+        <form id="ask-form" class="tool-form">
+          <label for="question">Your question</label>
+          <textarea id="question" rows="3" required maxlength="400" placeholder="What is our cash runway?"></textarea>
+          <div class="prompts" aria-label="Example questions">
+            <button type="button" data-question="What is our cash runway?">Cash runway</button>
+            <button type="button" data-question="How healthy are our margins?">Margins</button>
+            <button type="button" data-question="How do discounts affect margin?">Discounts</button>
+            <button type="button" data-question="What should we watch in fulfillment?">Fulfillment</button>
+          </div>
+          <button class="primary-button" type="submit">Generate sample answer</button>
+        </form>
+        <p class="feedback" id="ask-feedback" role="status"></p>
+        <section class="report detail-card" id="sample-report" aria-labelledby="report-title" hidden>
+          <div class="report-heading">
+            <h3 id="report-title"></h3>
+            <button type="button" class="secondary-button" id="download-report">Download report</button>
+          </div>
+          <dl class="report-details">
+            <div><dt>Metrics</dt><dd id="report-metrics"></dd></div>
+            <div><dt>Insight</dt><dd id="report-insight"></dd></div>
+            <div><dt>Next step in the sample</dt><dd id="report-action"></dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="workspace-panel" id="strategist" role="tabpanel" aria-labelledby="tab-strategist" tabindex="0" hidden>
+        <div class="panel-heading">
+          <h2>Financial Strategist</h2>
+          <p>Change prices, costs and order growth to compare contribution margin, runway and break-even volume.</p>
+        </div>
+        <form class="tool-form" id="model-form">
+          <div class="input-grid" id="model-fields"></div>
+          <button class="primary-button" type="submit">Run financial model</button>
+        </form>
+        <p class="feedback" id="model-status" role="status"></p>
+        <div class="model-results" id="model-results" aria-label="Financial model results"></div>
+      </div>
+
+      <div class="workspace-panel" id="formulas" role="tabpanel" aria-labelledby="tab-formulas" tabindex="0" hidden>
+        <div class="panel-heading">
+          <h2>Formula Lab</h2>
+          <p>Run a single calculation and see which inputs drive the result.</p>
+        </div>
+        <form class="tool-form" id="formula-form">
+          <label class="field calculator-picker" for="calculator">Calculation
+            <select id="calculator">
+              <option value="unit">Unit economics</option>
+              <option value="runway">Cash burn and runway</option>
+              <option value="breakEven">Break-even orders</option>
+              <option value="discount">Discount impact</option>
+            </select>
+          </label>
+          <p class="formula-expression" id="formula-expression"></p>
+          <div class="input-grid" id="formula-fields"></div>
+          <button class="primary-button" type="submit">Calculate</button>
+        </form>
+        <p class="feedback" id="formula-status" role="status"></p>
+        <div class="formula-result" id="formula-results" aria-label="Formula results"></div>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to use the sample Q&amp;A and financial calculators.</p></noscript>
+  </main>
+
+  <footer class="wrap site-footer">CFOBuddy <span aria-hidden="true">/</span> <a href="../#framework">Starva framework</a></footer>
+</body>
+</html>

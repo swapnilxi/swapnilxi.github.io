@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#08100e">
+  <meta name="description" content="Explore Swapnil Gupta's AI engineering work in a guided 3D world built with Three.js and GSAP.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inside the Systems — Swapnil Gupta">
+  <meta property="og:description" content="A 3D walkthrough of production AI, multimodal retrieval, agent orchestration, and incident triage.">
+  <title>Inside the Systems — Swapnil Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/world.css">
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="assets/world.js"></script>
+</head>
+<body>
+  <a class="world-skip" href="#world-main">Skip to content</a>
+  <div class="world-fallback" aria-hidden="true"><span class="fallback-ring"></span><span class="fallback-ring"></span><span class="fallback-ring"></span></div>
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+  <div class="world-vignette" aria-hidden="true"></div>
+  <div class="world-progress" aria-hidden="true"><span></span></div>
+  <header class="world-header">
+    <a class="world-brand" href="index.html"><span class="world-brand-mark">SG</span><span>SWAPNIL GUPTA / PORTFOLIO</span></a>
+    <div class="world-header-right"><span class="world-counter">01 / 06</span><a class="back-link" href="index.html">Exit 3D <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <nav class="chapter-nav" aria-label="3D chapters">
+    <a href="#chapter-0" aria-label="Introduction" class="is-active">01</a>
+    <a href="#chapter-1" aria-label="Production AI">02</a>
+    <a href="#chapter-2" aria-label="VisionRAG">03</a>
+    <a href="#chapter-3" aria-label="CollabGen">04</a>
+    <a href="#chapter-4" aria-label="AI Triage">05</a>
+    <a href="#chapter-5" aria-label="Contact">06</a>
+  </nav>
+  <main id="world-main" class="world-content">
+    <section class="world-chapter" id="chapter-0">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>01</span> / AN INTRODUCTION</p><h1>Inside the<br><em>systems.</em></h1><p class="chapter-copy">I’m Swapnil Gupta, a software developer working where AI meets production engineering. Scroll through the systems I build and the decisions behind them.</p><a class="chapter-action" href="#chapter-1">Begin the walkthrough <span aria-hidden="true">↓</span></a></div>
+      <div class="world-foot"><span>THREE.JS / GSAP / REAL PROJECTS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+    <section class="world-chapter" id="chapter-1">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>02</span> / PRODUCTION AI</p><h2>Deployed.<br><em>Observed.</em></h2><p class="chapter-copy">At Deloitte, I built and deployed an Azure RAG chatbot on Functions, Cognitive Search, and OpenAI Foundry. It serves 500+ users at 280ms p95 latency.</p><div class="chapter-detail"><div><strong>91%</strong><span>OCR + CV parsing accuracy</span></div><div><strong>65%</strong><span>fewer redundant API calls</span></div></div></div>
+    </section>
+    <section class="world-chapter" id="chapter-2">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>03</span> / MULTIMODAL RETRIEVAL</p><h2>Vision<em>RAG.</em></h2><p class="chapter-copy">Text and images enter one retrieval workflow. YOLO segmentation, Gemini Vision embeddings, pgvector indexing, and reciprocal rank fusion connect the evidence to the answer.</p><div class="chapter-detail"><div><strong>&lt;300ms</strong><span>p95 retrieval latency</span></div><div><strong>TEXT + IMAGE</strong><span>question answering</span></div></div></div>
+    </section>
+    <section class="world-chapter" id="chapter-3">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>04</span> / AGENT ORCHESTRATION</p><h2>Collab<em>Gen.</em></h2><p class="chapter-copy">An enterprise collaboration system coordinates research, market, innovation, and executive reporting agents. MinHash and caching keep repeated responses out of the workflow.</p><div class="chapter-detail"><div><strong>7+</strong><span>specialist agents</span></div><div><strong>1,000+</strong><span>sessions supported</span></div></div></div>
+    </section>
+    <section class="world-chapter" id="chapter-4">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>05</span> / INCIDENT INTELLIGENCE</p><h2>AI Triage<br><em>Agent.</em></h2><p class="chapter-copy">An LLM and heuristic pipeline routes incidents at scale. Circuit breakers, retries, dead-letter queues, and SLA dashboards keep the system working through failure.</p><div class="chapter-detail"><div><strong>10K+</strong><span>incidents per hour</span></div><div><strong>99.95%</strong><span>uptime</span></div></div></div>
+    </section>
+    <section class="world-chapter" id="chapter-5">
+      <div class="chapter-inner"><p class="chapter-kicker"><span>06</span> / CONTINUE THE CONVERSATION</p><h2>Build what<br><em>comes next.</em></h2><p class="chapter-copy">I work across models, APIs, and infrastructure to turn technical possibility into a system people can use.</p><div class="final-actions"><a class="chapter-action" href="mailto:swapnilgupta.xi@gmail.com">Email Swapnil <span aria-hidden="true">↗</span></a><a class="chapter-secondary" href="portfolio.html">Return to the portfolio <span aria-hidden="true">↗</span></a></div></div>
+      <div class="world-foot"><span>SWAPNIL GUPTA © 2026</span><span>MUMBAI, INDIA</span></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,229 @@
+.home-page {
+  --ground: #020617;
+  --white: #f8fafc;
+  --muted: #a7b5d0;
+  --accent: #a5b4fc;
+  --line: rgba(165, 180, 252, .25);
+  scroll-behavior: auto;
+}
+
+.world-home .world-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1rem;
+  background: rgba(2, 6, 23, .82);
+  backdrop-filter: blur(12px);
+}
+
+.world-home .world-brand-mark {
+  border-color: rgba(129, 140, 248, .7);
+  background: rgba(99, 102, 241, .15);
+  box-shadow: 0 0 14px rgba(99, 102, 241, .18);
+}
+
+.world-home .chapter-copy { color: #c2cde2; }
+
+.world-home .world-fallback {
+  background: radial-gradient(ellipse at 73% 48%, #1b235b, #0c1535 37%, var(--ground) 66%);
+}
+
+.world-home .fallback-ring { border-color: rgba(129, 140, 248, .35); }
+.world-home .fallback-ring:nth-child(3) { border-color: rgba(34, 211, 238, .34); }
+
+.world-home .world-vignette {
+  background:
+    radial-gradient(ellipse at 0 0, rgba(79, 70, 229, .15), transparent 55%),
+    linear-gradient(90deg, rgba(2, 6, 23, .96) 0%, rgba(2, 6, 23, .85) 31%, rgba(2, 6, 23, .17) 61%, rgba(2, 6, 23, .12) 100%),
+    linear-gradient(0deg, rgba(2, 6, 23, .7) 0%, transparent 31%);
+}
+
+.world-home .world-brand {
+  width: fit-content;
+  min-height: 44px;
+}
+
+.home-brand-name {
+  font-size: .875rem;
+  letter-spacing: .02em;
+}
+
+.home-navigation {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.home-navigation a, .home-resume {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.home-navigation a { color: var(--muted); }
+.home-navigation a[aria-current="location"] { color: var(--white); }
+.home-navigation a:hover, .home-resume:hover { color: var(--accent); }
+.home-resume { justify-self: end; gap: .4rem; }
+.world-home .chapter-inner { position: relative; width: min(49vw, 680px); }
+
+.world-home .home-chapters {
+  right: clamp(1rem, 3.4vw, 3rem);
+  gap: .3rem;
+}
+
+.world-home .home-chapters a {
+  min-height: 44px;
+  min-width: 76px;
+  font-size: .6875rem;
+  letter-spacing: .05em;
+}
+
+.world-home .home-intro .chapter-inner { animation: home-enter .65s ease-out both; }
+
+@keyframes home-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.world-home .home-intro h1 { font-size: clamp(6rem, 10.1vw, 10rem); }
+.world-home .home-intro h1 em,
+.world-home .home-portfolios h2 em,
+.world-home .home-projects h2 em { display: block; }
+.world-home .home-projects h2 { font-size: clamp(4rem, 6.8vw, 7rem); }
+.world-home .world-foot { text-transform: uppercase; }
+.world-home .world-foot a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.world-home .world-foot a:hover { color: var(--accent); }
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem clamp(1rem, 3vw, 2rem);
+  margin-top: 2rem;
+}
+
+.home-actions a { gap: .9rem; margin-top: 0; }
+.home-actions a:hover { gap: .9rem; }
+
+.home-portal-list {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-portal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .85rem .25rem .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-portal h3 {
+  margin: 0;
+  font: 400 clamp(1.7rem, 3vw, 2.6rem)/1 var(--serif);
+  letter-spacing: -.01em;
+  transition: color .2s ease;
+}
+
+.home-portal p {
+  max-width: 440px;
+  margin: .3rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.home-arrow {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.2rem;
+  transition: transform .2s ease;
+}
+
+.home-portal:hover h3 { color: var(--accent); }
+.home-portal:hover .home-arrow { transform: translate(2px, -2px); }
+.home-portal-compact h3 { font-size: 1.65rem; }
+.home-project-feature { border-bottom: 1px solid var(--line); }
+.home-project-feature .home-portal { border: 0; padding-bottom: 0; }
+.home-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-underline-offset: .28em;
+}
+.home-demo:hover { text-decoration: underline; }
+
+.home-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.home-email:hover { color: var(--accent); }
+
+@media (min-width: 1025px) {
+  .home-portal-list { max-width: min(100%, 37vw); }
+}
+
+.no-webgl .home-portfolios::before,
+.no-webgl .home-projects::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: min(38vw, 540px);
+  aspect-ratio: 1.88;
+  background: var(--preview) center / cover;
+  border: 1px solid var(--line);
+  box-shadow: 0 2rem 5rem #020617a0;
+  transform: translateY(-50%) perspective(950px) rotateY(-14deg) rotateZ(-4deg);
+  opacity: .58;
+  pointer-events: none;
+}
+
+.home-portfolios { --preview: url('home/editorial-depth.webp'); }
+.home-projects { --preview: url('home/cfobuddy-depth.webp'); }
+@media (max-width: 1024px) {
+  .world-home .chapter-inner { width: min(56vw, 640px); }
+  .world-home .home-chapters { display: none; }
+}
+
+@media (max-width: 700px) {
+  .world-home .world-header { gap: .65rem; }
+  .world-home .world-fallback { background: radial-gradient(ellipse at 50% 34%, #1b235b, #0c1535 40%, var(--ground) 72%); }
+  .world-home .world-vignette {
+    background: linear-gradient(0deg, var(--ground) 6%, rgba(2, 6, 23, .98) 31%, rgba(2, 6, 23, .76) 52%, rgba(2, 6, 23, .12) 82%);
+  }
+  .world-home .home-brand-name { display: none; }
+  .world-home .chapter-inner { width: calc(100% - 40px); }
+  .home-navigation { gap: clamp(.65rem, 3vw, 1.25rem); }
+  .home-navigation a, .home-resume { font-size: .8125rem; }
+  .home-resume { gap: .2rem; }
+  .world-home .home-intro h1 { font-size: clamp(4.5rem, 18vw, 6rem); }
+  .world-home .home-projects h2 { font-size: clamp(3.75rem, 14vw, 5.35rem); }
+  .world-home .home-projects .chapter-inner { padding: 2.25rem 0 1.5rem; }
+  .home-actions { margin-top: 1.25rem; }
+  .home-portal-list { margin-top: 1.25rem; }
+  .home-portal { padding-block: .7rem; }
+  .home-portal p { font-size: .8125rem; }
+  .no-webgl .home-portfolios::before,
+  .no-webgl .home-projects::before {
+    top: 19%;
+    right: 13%;
+    width: 66%;
+    transform: perspective(700px) rotateY(-12deg) rotateZ(-4deg);
+    opacity: .42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-home .home-intro .chapter-inner { animation: none; }
+}
