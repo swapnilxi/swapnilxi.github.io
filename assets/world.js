@@ -635,31 +635,25 @@ function atmosphericArtwork(group, artwork, width, opacity) {
   applyTexture(material, artwork.src, () => { image.visible = true; });
 }
 
-function buildSpatialArtifact(group, artwork) {
+function buildSpatialArtifact(group) {
   group.userData.mobileLift = 0.85;
-  if (artwork) atmosphericArtwork(group, artwork, 15.5, 0.36);
+  frame(group, 8.6, 8.6, -2.4);
 
-  // Larger, softly translucent 3D background card stack for cinematic depth
+  // Balanced, architectural 2-card depth stack framing the orbital shell without colliding with left copy
   const backStack = new THREE.Group();
   group.add(backStack);
 
   const cardA = previewPanel(backStack, new URL('./home/editorial-depth.webp', import.meta.url).href, {
-    x: -3.35, y: 0.55, z: -3.45, width: 4.85, height: 2.7, tilt: 0.28, opacity: 0.44, tint: 0xa5b4fc,
+    x: -1.25, y: 0.78, z: -3.55, width: 4.3, height: 2.4, tilt: 0.16, opacity: 0.42, tint: 0x93c5fd,
   });
-  cardA.rotation.z = 0.05;
-  cardA.userData.parallax = 0.16;
-
-  const glassBackingMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a, metalness: 0.45, roughness: 0.5, transparent: true, opacity: 0.38, side: THREE.DoubleSide,
-  });
-  const accentSlab = slab(backStack, -2.8, 0.05, -2.95, 4.15, 2.35, glassBackingMat, 0.25);
-  accentSlab.userData.parallax = 0.22;
+  cardA.rotation.z = 0.03;
+  cardA.userData.parallax = 0.15;
 
   const cardB = previewPanel(backStack, new URL('./home/world-depth.webp', import.meta.url).href, {
-    x: -2.15, y: -0.65, z: -2.45, width: 3.65, height: 2.55, tilt: 0.22, opacity: 0.52, tint: 0xc7d2fe,
+    x: 1.35, y: -0.82, z: -2.85, width: 3.45, height: 2.15, tilt: -0.16, opacity: 0.48, tint: 0xc7d2fe,
   });
-  cardB.rotation.z = -0.04;
-  cardB.userData.parallax = 0.28;
+  cardB.rotation.z = -0.03;
+  cardB.userData.parallax = 0.24;
 
   buildOrbit(group);
 }
