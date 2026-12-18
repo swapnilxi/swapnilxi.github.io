@@ -11,9 +11,10 @@
   <meta property="og:title" content="Swapnil Gupta | Software Developer &amp; GenAI Engineer">
   <meta property="og:description" content="AI engineering case studies, a guided 3D portfolio, and interactive projects.">
   <title>Swapnil Gupta | Software Developer &amp; GenAI Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/world.css">
   <link rel="stylesheet" href="assets/home.css">
   <script src="assets/vendor/gsap.min.js" defer></script>
@@ -50,7 +51,9 @@
   </nav>
 
   <main id="main" class="world-content">
-    <section class="world-chapter home-intro" id="top" data-world-scene="orbit" aria-labelledby="home-title">
+    <!-- Atmospheric artwork from swapnil-gupta-portfolio.ai.studio. -->
+    <section class="world-chapter home-intro" id="top" data-world-scene="spatial-artifact" aria-labelledby="home-title">
+      <img class="home-artwork" src="assets/home/spatial-artifact.webp" width="1100" height="614" alt="" fetchpriority="high" decoding="async">
       <div class="chapter-inner">
         <p class="chapter-kicker">Software developer <span aria-hidden="true">/</span> GenAI engineer</p>
         <h1 id="home-title">Swapnil <em>Gupta.</em></h1>
@@ -64,6 +67,7 @@
     </section>
 
     <section class="world-chapter home-portfolios" id="portfolios" data-world-scene="portfolio-images" aria-labelledby="portfolios-title">
+      <img class="home-artwork" src="assets/home/spatial-vision.webp" width="960" height="536" alt="" loading="lazy" decoding="async">
       <div class="chapter-inner">
         <h2 id="portfolios-title">Engineering <em>portfolio.</em></h2>
         <p class="chapter-copy">Case studies in multimodal retrieval, multi-agent collaboration, and incident triage.</p>
@@ -87,10 +91,11 @@
     </section>
 
     <section class="world-chapter home-projects" id="projects" data-world-scene="project-preview" aria-labelledby="projects-title">
+      <img class="home-artwork" src="assets/home/financial-intelligence.webp" width="1050" height="587" alt="" loading="lazy" decoding="async">
       <div class="chapter-inner">
         <h2 id="projects-title">Selected <em>projects.</em></h2>
         <div class="home-portal-list">
-          <article class="home-project-feature">
+          <article class="home-project-item home-project-feature">
             <a class="home-portal" href="cfobuddy/">
               <div>
                 <h3>CFOBuddy</h3>
@@ -98,26 +103,190 @@
               </div>
               <span class="home-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="home-demo" href="starva/cfobuddy/">Try the browser demo <span aria-hidden="true">↗</span></a>
+            <div class="home-project-drawer">
+              <div class="home-project-drawer-inner">
+                <div class="home-project-card">
+                  <div class="home-card-main">
+                    <div class="home-card-meta">
+                      <span class="home-card-index">01 / PROJECT</span>
+                      <span class="home-card-domain">Financial Intelligence / Autonomous AI</span>
+                      <span class="home-card-year">2025 — PRESENT</span>
+                    </div>
+                    <h4 class="home-card-title">CFO BUDDY</h4>
+                    <p class="home-card-subtitle">AI Executive Financial Intelligence &amp; Real-Time Variance Forecasting</p>
+                    <p class="home-card-copy">An autonomous financial intelligence workspace unifying segment dashboards, specialist agents, unit-economics modeling, and side-by-side document comparison.</p>
+                    <div class="home-card-metric">
+                      <div>
+                        <strong>42%</strong>
+                        <span>Reduction in Cash Flow Forecast Variance</span>
+                      </div>
+                      <span class="home-card-verified">∿ VERIFIED</span>
+                    </div>
+                    <div class="home-card-tags">
+                      <span>Specialist Agents</span>
+                      <span>Python / FastAPI</span>
+                      <span>Unit Economics</span>
+                      <span>Doc Diff</span>
+                    </div>
+                    <div class="home-card-actions">
+                      <a class="home-card-btn" href="cfobuddy/">VIEW CASE STUDY <span aria-hidden="true">↗</span></a>
+                      <a class="home-demo" href="starva/cfobuddy/">TRY BROWSER DEMO <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <a class="home-card-visual" href="starva/cfobuddy/" aria-label="Launch CFOBuddy interactive demo">
+                    <img src="assets/home/projects/cfobuddy.jpg" alt="CFOBuddy financial intelligence preview" loading="lazy" decoding="async">
+                    <div class="home-card-visual-bar">
+                      <span>METAPHOR: FINANCIAL</span>
+                      <span>CLICK TO LAUNCH MODEL</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
           </article>
-          <a class="home-portal" href="starva/">
-            <div>
-              <h3>Starva</h3>
-              <p>A planning framework for infrastructure investment and enterprise finance.</p>
+
+          <article class="home-project-item">
+            <a class="home-portal" href="starva/">
+              <div>
+                <h3>Starva</h3>
+                <p>A planning framework for infrastructure investment and enterprise finance.</p>
+              </div>
+              <span class="home-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="home-project-drawer">
+              <div class="home-project-drawer-inner">
+                <div class="home-project-card">
+                  <div class="home-card-main">
+                    <div class="home-card-meta">
+                      <span class="home-card-index">02 / PROJECT</span>
+                      <span class="home-card-domain">Enterprise Planning / Decision Systems</span>
+                      <span class="home-card-year">2025 — PRESENT</span>
+                    </div>
+                    <h4 class="home-card-title">STARVA</h4>
+                    <p class="home-card-subtitle">Infrastructure Investment &amp; Enterprise Finance Framework</p>
+                    <p class="home-card-copy">Unified financial modeling suite connecting capital allocation, multi-horizon scenario forecasting, and AI-assisted executive reporting.</p>
+                    <div class="home-card-metric">
+                      <div>
+                        <strong>3.4×</strong>
+                        <span>Faster Capital Scenario Turnaround</span>
+                      </div>
+                      <span class="home-card-verified">∿ VERIFIED</span>
+                    </div>
+                    <div class="home-card-tags">
+                      <span>Scenario Modeling</span>
+                      <span>Capital Allocation</span>
+                      <span>TypeScript</span>
+                      <span>Analytics</span>
+                    </div>
+                    <div class="home-card-actions">
+                      <a class="home-card-btn" href="starva/">VIEW CASE STUDY <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <a class="home-card-visual" href="starva/" aria-label="Open Starva">
+                    <img src="assets/home/projects/starva.jpg" alt="Starva enterprise planning preview" loading="lazy" decoding="async">
+                    <div class="home-card-visual-bar">
+                      <span>METAPHOR: ENTERPRISE</span>
+                      <span>CLICK TO EXPLORE SUITE</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
             </div>
-            <span class="home-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="home-portal" href="starva/cityAI/cityAI.html">
-            <div>
-              <h3>City Planning AI</h3>
-              <p>Model infrastructure investment, payback, and break-even timelines.</p>
+          </article>
+
+          <article class="home-project-item">
+            <a class="home-portal" href="starva/cityAI/cityAI.html">
+              <div>
+                <h3>City Planning AI</h3>
+                <p>Model infrastructure investment, payback, and break-even timelines.</p>
+              </div>
+              <span class="home-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="home-project-drawer">
+              <div class="home-project-drawer-inner">
+                <div class="home-project-card">
+                  <div class="home-card-main">
+                    <div class="home-card-meta">
+                      <span class="home-card-index">03 / PROJECT</span>
+                      <span class="home-card-domain">Civic CapEx / Simulation</span>
+                      <span class="home-card-year">2025</span>
+                    </div>
+                    <h4 class="home-card-title">CITY PLANNING AI</h4>
+                    <p class="home-card-subtitle">Interactive Infrastructure Payback &amp; Break-Even Simulator</p>
+                    <p class="home-card-copy">Interactive urban capex modeler calculating ROI curves, municipal payback horizons, and sensitivity to construction cost overruns.</p>
+                    <div class="home-card-metric">
+                      <div>
+                        <strong>&lt;15ms</strong>
+                        <span>Real-Time Sensitivity Recalculation</span>
+                      </div>
+                      <span class="home-card-verified">∿ VERIFIED</span>
+                    </div>
+                    <div class="home-card-tags">
+                      <span>Payback Curves</span>
+                      <span>CapEx Simulation</span>
+                      <span>Break-even</span>
+                      <span>Interactive UI</span>
+                    </div>
+                    <div class="home-card-actions">
+                      <a class="home-card-btn" href="starva/cityAI/cityAI.html">LAUNCH SIMULATOR <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <a class="home-card-visual" href="starva/cityAI/cityAI.html" aria-label="Launch City Planning AI">
+                    <img src="assets/home/projects/city-planning.jpg" alt="City Planning AI simulator preview" loading="lazy" decoding="async">
+                    <div class="home-card-visual-bar">
+                      <span>METAPHOR: URBAN GRID</span>
+                      <span>CLICK TO LAUNCH MODEL</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
             </div>
-            <span class="home-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="home-portal home-portal-compact" href="TheSocialPlant/">
-            <h3>TheSocialPlant</h3>
-            <span class="home-arrow" aria-hidden="true">↗</span>
-          </a>
+          </article>
+
+          <article class="home-project-item">
+            <a class="home-portal home-portal-compact" href="TheSocialPlant/">
+              <h3>TheSocialPlant</h3>
+              <span class="home-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="home-project-drawer">
+              <div class="home-project-drawer-inner">
+                <div class="home-project-card">
+                  <div class="home-card-main">
+                    <div class="home-card-meta">
+                      <span class="home-card-index">04 / PROJECT</span>
+                      <span class="home-card-domain">Creative Web / Editorial</span>
+                      <span class="home-card-year">2024</span>
+                    </div>
+                    <h4 class="home-card-title">THE SOCIAL PLANT</h4>
+                    <p class="home-card-subtitle">Botanical Storytelling &amp; Organic Motion Experience</p>
+                    <p class="home-card-copy">Interactive web experience blending editorial typography, organic motion, and tactile visual storytelling.</p>
+                    <div class="home-card-metric">
+                      <div>
+                        <strong>60fps</strong>
+                        <span>Fluid Scroll &amp; Motion Choreography</span>
+                      </div>
+                      <span class="home-card-verified">∿ VERIFIED</span>
+                    </div>
+                    <div class="home-card-tags">
+                      <span>Interactive UI</span>
+                      <span>Editorial Design</span>
+                      <span>Motion</span>
+                    </div>
+                    <div class="home-card-actions">
+                      <a class="home-card-btn" href="TheSocialPlant/">VISIT EXPERIENCE <span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                  <a class="home-card-visual" href="TheSocialPlant/" aria-label="Visit TheSocialPlant">
+                    <img src="assets/home/projects/thesocialplant.jpg" alt="TheSocialPlant editorial web preview" loading="lazy" decoding="async">
+                    <div class="home-card-visual-bar">
+                      <span>METAPHOR: BOTANICAL</span>
+                      <span>CLICK TO OPEN SITE</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

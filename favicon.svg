@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="creative-stroke" x1="28" y1="30" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a5b4fc"/>
+      <stop offset="55%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#ed7957"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Technical base frame -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Subtle engineering grid hairlines -->
+  <path d="M22 4V60M42 4V60M4 22H60M4 42H60" stroke="#94a3b8" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Technical corner registration ticks -->
+  <path d="M10 15V10H15M49 10H54V15M10 49V54H15M49 54H54V49" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- Tall, structured architectural "S" (longer) -->
+  <path d="M30.5 14.5C30.5 11.2 27.6 9.5 22.8 9.5C17.2 9.5 13.8 12.6 13.8 17.1C13.8 22.1 17.9 24.4 22.8 26.8C27.9 29.3 31.8 32.1 31.8 39.2C31.8 46.8 26.6 52.5 19.6 52.5C14.2 52.5 11.2 49.4 11.2 45.4"
+        stroke="#f8fafc" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Precision serif/terminal accents on S -->
+  <path d="M30.5 12V16.5M11.2 43.5V48" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Smaller, flowing cursive "xi" (creative) -->
+  <path d="M34.5 36.5C36.8 34.2 39.6 34.5 40.8 37.8L43.2 44.8C44.1 47.4 46.3 47.5 48.2 44.5L51.5 38.5C50.2 43.2 49.6 47.8 51.8 47.8C53.4 47.8 55 45.8 56.2 43.6"
+        stroke="url(#creative-stroke)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45.8 35.5C42.8 39.4 38.8 44.4 35.2 48.2"
+        stroke="url(#creative-stroke)" stroke-width="2.7" stroke-linecap="round"/>
+
+  <!-- Creative spark dot above i -->
+  <circle cx="52.6" cy="31.5" r="2.3" fill="#ed7957"/>
+</svg>

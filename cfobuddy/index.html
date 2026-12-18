@@ -1,16 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting to CFOBuddy…</title>
-  <!-- Works on GitHub Pages; path is from site root so it still resolves if the URL has no trailing slash -->
-  <meta http-equiv="refresh" content="0; url=CFOBuddy.html" />
-  <link rel="canonical" href="CFOBuddy.html" />
+  <title>CFOBuddy | Project Starva</title>
+  <meta name="description" content="CFOBuddy is Project Starva’s enterprise finance command center, with segment dashboards, specialist AI agents, unit-economics simulation, and side-by-side document comparison." />
+
+  <!-- Softer, readable font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/cfobuddy.css" />
 </head>
-<body>
-  <p style="font-family: system-ui, sans-serif; margin: 2rem;">
-    Redirecting to <a href="CFOBuddy.html">CFOBuddy</a>…
-  </p>
+
+<body class="text-slate-100 font-sans antialiased text-base">
+  <div class="bg-grid"></div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-30 border-b border-slate-700/50 bg-slate-900/70 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-500 via-cyan-500 to-sky-500 flex items-center justify-center shadow-glow">
+          <!-- Heroicon: Bolt -->
+          <svg class="h-5 w-5 text-slate-950" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3.53 11.06A.75.75 0 0 1 4.28 10h5.043L9.22 3.285A.75.75 0 0 1 10.557 2.8l9 8.25a.75.75 0 0 1-.51 1.3h-5.043l.103 6.715a.75.75 0 0 1-1.337.463z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-base font-semibold text-slate-100">CFOBuddy</p>
+          <p class="text-sm text-slate-400">Project Starva</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-[0.9375rem] font-medium text-slate-300">
+        <a href="#problem" class="hover:text-white transition">Problem</a>
+        <a href="#solution" class="hover:text-white transition">Solution</a>
+        <a href="#features" class="hover:text-white transition">Tools</a>
+        <a href="#personas" class="hover:text-white transition">For CFOs &amp; CEOs</a>
+        <a href="#signals" class="hover:text-white transition">CEO Signals</a>
+        <a href="#architecture" class="hover:text-white transition">Architecture</a>
+        <a href="#phases" class="hover:text-white transition">Workflows</a>
+      </nav>
+
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-full border border-brand-500/50 bg-slate-800/50 hover:bg-slate-800 transition">
+        <!-- Heroicon: Phone Arrow Up Right -->
+        <svg class="h-4 w-4 text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                d="M7.5 5.25h11.25M18.75 5.25v11.25M18.75 5.25 6 18" />
+        </svg>
+        <span>Founder intro</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pb-32 pt-14 space-y-24 md:space-y-32">
+
+    <!-- HERO -->
+    <section class="pt-6 md:pt-14 fade">
+      <div class="pill rounded-[1.5rem] p-[1px]">
+        <div class="glass rounded-[1.4rem] px-8 sm:px-12 pt-10 pb-12 md:pt-12 md:pb-16 relative overflow-hidden">
+          <!-- subtle glow blob -->
+          <div class="pointer-events-none absolute -top-40 right-10 h-72 w-72 rounded-full bg-brand-500/12 blur-3xl"></div>
+
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-14 relative z-10">
+            <div class="max-w-xl">
+              <a href="../starva/#framework" class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 mb-6 hover:underline">
+                Project Starva framework <span aria-hidden="true">↗</span>
+              </a>
+
+              <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.12]">
+                CFOBuddy, an AI finance command center.
+              </h1>
+
+              <p class="mt-6 text-lead text-slate-300 leading-relaxed max-w-xl">
+                CFOBuddy brings executive reporting, specialist AI agents, and financial scenario modeling into one Starva workspace. The Microsoft-focused prototype covers Intelligent Cloud, Productivity, and Personal Computing.
+              </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <a href="../starva/cfobuddy/"
+                   class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-base font-semibold bg-gradient-to-r from-brand-500 via-cyan-400 to-sky-500 text-slate-950 shadow-glow hover:opacity-95 transition">
+                  <!-- Heroicon: Sparkles -->
+                  <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 4.5 7.5 9 3 10.5 7.5 12 9 16.5 10.5 12 15 10.5 10.5 9 9 4.5Zm9-1.5-1.125 3.375L13.5 7.5l3.375 1.125L18 12l1.125-3.375L22.5 7.5l-3.375-1.125L18 3Z"/>
+                  </svg>
+                  Try the browser demo
+                </a>
+
+                <a href="#features"
+                   class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-base font-semibold border border-slate-600 bg-slate-800/40 hover:bg-slate-800/60 transition">
+                  <!-- Heroicon: Document Text -->
+                  <svg class="h-5 w-5 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 7.5h3.75M9 10.5h3.75M9 13.5h2.25M6.75 3h6.91c.28 0 .55.11.75.31l3.78 3.78c.2.2.31.47.31.75v10.16A1.5 1.5 0 0 1 16.99 21H6.75A1.5 1.5 0 0 1 5.25 19.5v-15A1.5 1.5 0 0 1 6.75 3Z" />
+                  </svg>
+                  Explore project features
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Snapshot card -->
+            <div class="w-full md:w-[22rem] lg:w-[26rem]">
+              <div class="glass rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-600/50">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-sm font-medium text-slate-300">Command Center · Segment views</span>
+                  <!-- Heroicon: Device Phone Mobile -->
+                  <svg class="h-5 w-5 text-brand-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                       viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 2.25h6A2.25 2.25 0 0 1 17.25 4.5v15a2.25 2.25 0 0 1-2.25 2.25H9A2.25 2.25 0 0 1 6.75 19.5v-15A2.25 2.25 0 0 1 9 2.25Zm0 0h6M9 2.25h6M9.75 18h4.5" />
+                  </svg>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-xl bg-slate-800/60 px-4 py-3 border border-emerald-500/30">
+                    <div class="flex items-center gap-3">
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                      <span class="font-medium text-slate-100 text-[0.9375rem]">Intelligent Cloud</span>
+                    </div>
+                    <span class="text-emerald-300 font-semibold text-sm">Azure revenue</span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-xl bg-slate-800/50 px-4 py-3 border border-amber-400/30">
+                    <div class="flex items-center gap-3">
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                      <span class="font-medium text-slate-100 text-[0.9375rem]">Productivity</span>
+                    </div>
+                    <span class="text-amber-200 text-sm">Office 365 revenue</span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-xl bg-slate-800/50 px-4 py-3 border border-sky-400/30">
+                    <div class="flex items-center gap-3">
+                      <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+                      <span class="font-medium text-slate-100 text-[0.9375rem]">Personal Computing</span>
+                    </div>
+                    <span class="text-sky-200 text-sm">Segment revenue</span>
+                  </div>
+                </div>
+
+                <p class="mt-5 text-sm text-slate-400 leading-relaxed">
+                  The executive view pairs segment KPIs with trend charts and suggested actions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGES DIRECTORY -->
+    <section id="pages" class="fade">
+      <div class="mb-8">
+        <div class="inline-flex items-center gap-2 badge px-4 py-2 rounded-full text-sm text-slate-300 mb-4">
+          Explore CFOBuddy
+        </div>
+        <h2 class="text-2xl md:text-3xl font-semibold leading-tight">Documentation &amp; system pages</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-body">
+        <a href="pages/problem.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">01 · Problem</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">Executive reporting</p>
+          <p class="mt-1.5 text-sm text-slate-400">What changed across the business and how CFOBuddy unifies inputs.</p>
+        </a>
+
+        <a href="pages/solution.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">02 · Solution</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">CFOBuddy system</p>
+          <p class="mt-1.5 text-sm text-slate-400">Command Center, multi-agent copilot, and document comparison.</p>
+        </a>
+
+        <a href="pages/features.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">03 · Tools</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">Finance tools</p>
+          <p class="mt-1.5 text-sm text-slate-400">Specialist agents and the interactive unit-economics simulator.</p>
+        </a>
+
+        <a href="pages/personas.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">04 · Personas</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">For CFOs &amp; CEOs</p>
+          <p class="mt-1.5 text-sm text-slate-400">Dedicated workflows for finance teams and executives.</p>
+        </a>
+
+        <a href="pages/signals.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">05 · Signals</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">CEO Signals</p>
+          <p class="mt-1.5 text-sm text-slate-400">Sample runway, acquisition cost, and margin indicators.</p>
+        </a>
+
+        <a href="pages/architecture.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">06 · Architecture</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">How it works</p>
+          <p class="mt-1.5 text-sm text-slate-400">Intake, pgvector retrieval, LangGraph execution, and trace logs.</p>
+        </a>
+
+        <a href="pages/phases.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">07 · Workflows</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">Preset workflows</p>
+          <p class="mt-1.5 text-sm text-slate-400">Three ways to review cloud, modern work, and consumer performance.</p>
+        </a>
+
+        <a href="pages/contact.html" class="glass rounded-2xl p-5 border border-slate-600/50 hover:border-cyan-400/50 transition group">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">08 · Contact</p>
+          <p class="mt-2 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition">Founder intro</p>
+          <p class="mt-1.5 text-sm text-slate-400">Get in touch to discuss the Starva prototype or request a walkthrough.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- STANDALONE PAGES RENDERED AS SECTIONS -->
+    <div id="problem" data-page-section="pages/problem.html" aria-busy="true"></div>
+    <div id="solution" data-page-section="pages/solution.html" aria-busy="true"></div>
+    <div id="features" data-page-section="pages/features.html" aria-busy="true"></div>
+    <div id="personas" data-page-section="pages/personas.html" aria-busy="true"></div>
+    <div id="signals" data-page-section="pages/signals.html" aria-busy="true"></div>
+    <div id="architecture" data-page-section="pages/architecture.html" aria-busy="true"></div>
+    <div id="phases" data-page-section="pages/phases.html" aria-busy="true"></div>
+    <div id="contact" data-page-section="pages/contact.html" aria-busy="true"></div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-700/50 py-8 text-center text-sm text-slate-400">
+    CFOBuddy · <a class="text-cyan-300 hover:underline" href="../starva/#framework">Project Starva</a>
+  </footer>
+
+  <script src="assets/cfobuddy.js"></script>
 </body>
 </html>
