@@ -568,16 +568,93 @@ function buildTriage(g) {
 
 // 06 — an open portal rather than a closed endpoint.
 function buildPortal(g) {
-  for (let i = -1; i <= 1; i++) {
-    slab(g, i * 2.25, 0, -i * 0.75, 1.6, 6.5, i === 0 ? materials.ivory : materials.darkSide, i * 0.17);
+  frame(g, 8.6, 8.6, -2.6);
+
+  // Receding concentric portal aperture rings creating real depth along Z
+  const aperture = new THREE.Group();
+  aperture.userData.partRole = 'outer';
+  aperture.userData.partScale = 1.16;
+  g.add(aperture);
+
+  const ringSpecs = [
+    { r: 3.55, tube: 0.022, z: 1.3, mat: materials.accent, rot: [0.06, -0.08, 0], parallax: 0.85 },
+    { r: 2.95, tube: 0.016, z: 0.35, mat: materials.ivory, rot: [-0.05, 0.1, 0.2], parallax: 0.62 },
+    { r: 2.32, tube: 0.015, z: -0.6, mat: materials.muted, rot: [0.08, -0.05, -0.15], parallax: 0.4 },
+    { r: 1.65, tube: 0.013, z: -1.55, mat: materials.accent, rot: [-0.04, 0.06, 0.3], parallax: 0.22 },
+  ];
+  for (const spec of ringSpecs) {
+    const r = ring(aperture, spec.r, spec.tube, spec.mat, spec.rot, Math.PI * 2);
+    r.position.z = spec.z;
+    r.userData.parallax = spec.parallax;
   }
-  const portal = new THREE.Group();
-  portal.position.z = 1.2;
-  g.add(portal);
-  ring(portal, 3.8, 0.04, materials.accent, [0, 0, 0], Math.PI * 1.8);
-  ring(portal, 3.3, 0.017, materials.ivory, [0.2, 0.3, 0]);
-  sphere(portal, 0.19, materials.accent, 2.8, 2.2, 0);
-  rotators.push({ object: portal, speed: 0.00025 });
+
+  // Slender translucent framing fins on the flanks (open gateway, not a wall)
+  const finMat = new THREE.MeshStandardMaterial({
+    color: home ? 0x101a33 : 0x1a2b23,
+    metalness: 0.5,
+    roughness: 0.45,
+    transparent: true,
+    opacity: 0.36,
+    side: THREE.DoubleSide,
+  });
+  for (const side of [-1, 1]) {
+    const fin = slab(g, side * 3.85, 0, -0.4, 0.34, 5.1, finMat, side * -0.22);
+    fin.userData.parallax = 0.48;
+  }
+
+  // Floating beacon crystal at the heart of the open portal
+  const beacon = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.82, 0),
+    new THREE.MeshStandardMaterial({
+      color: home ? 0x22d3ee : 0xe57651,
+      emissive: home ? 0x0e7490 : 0x562016,
+      emissiveIntensity: 0.62,
+      metalness: 0.38,
+      roughness: 0.24,
+      flatShading: true,
+    }),
+  );
+  beacon.position.z = -0.35;
+  beacon.userData.parallax = 0.55;
+  beacon.userData.isCore = true;
+  g.add(beacon);
+
+  const beaconCage = new THREE.Mesh(
+    new THREE.OctahedronGeometry(1.25, 1),
+    new THREE.MeshBasicMaterial({ color: home ? 0x818cf8 : 0x9ab09d, wireframe: true, transparent: true, opacity: 0.36 }),
+  );
+  beaconCage.position.z = -0.35;
+  beaconCage.userData.parallax = 0.5;
+  beaconCage.userData.partRole = 'outer';
+  beaconCage.userData.baseOpacity = 0.36;
+  beaconCage.userData.partScale = 1.18;
+  g.add(beaconCage);
+
+  // Cardinal orbital nodes on the front aperture ring
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI * 2 / 4 + Math.PI / 4;
+    const node = sphere(
+      aperture,
+      i % 2 === 0 ? 0.1 : 0.068,
+      i % 2 === 0 ? materials.accent : materials.ivory,
+      Math.cos(a) * 3.55,
+      Math.sin(a) * 3.55,
+      1.3,
+      16,
+    );
+    node.userData.basePos = node.position.clone();
+    node.userData.burstDir = new THREE.Vector3(Math.cos(a), Math.sin(a), 0.25).multiplyScalar(0.65);
+  }
+
+  const hitProxy = new THREE.Mesh(new THREE.SphereGeometry(3.75, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  hitProxy.userData.hitTarget = true;
+  g.add(hitProxy);
+
+  rotators.push(
+    { object: beacon, speed: 0.00042 },
+    { object: beaconCage, speed: -0.00028 },
+    { object: aperture, speed: 0.00014 },
+  );
 }
 
 const previewLoader = new THREE.TextureLoader();
